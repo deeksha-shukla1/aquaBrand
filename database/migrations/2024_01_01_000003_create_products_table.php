@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('products', function (Blueprint $table) {
+            $table->id();
+            $table->string('product_name');
+            $table->enum('product_type', ['standard', 'custom'])->default('standard');
+            $table->enum('bottle_shape', ['round', 'square', 'premium'])->default('round');
+            $table->enum('bottle_capacity', ['250ml', '500ml', '1L', '2L'])->default('500ml');
+            $table->decimal('unit_price', 10, 2);
+            $table->enum('status', ['active', 'inactive'])->default('active');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('products');
+    }
+};
